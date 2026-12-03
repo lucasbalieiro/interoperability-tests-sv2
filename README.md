@@ -35,11 +35,21 @@ For TOML batches, `interoperability_tests_sv2::config::Config::from_path` parses
 
 ## Running the tests
 
-`cargo test` spins up a local SRI Template Provider and Pool (binaries under `template-provider/` are downloaded on first run) and runs the suite against them.
+The integration tests come in two kinds, each with its own Cargo target:
 
-Set `SV2_TEST_ENDPOINT=host:port` (optionally `SV2_TEST_APP_TYPE`, `SV2_TEST_USER_IDENTITY`) to also run `tests/remote_endpoint.rs` against a remote endpoint.
+- `cargo test --test coverage` runs the scenario suite against a local SRI Template Provider and Pool, from `tests/coverage/` (binaries under `template-provider/` are downloaded on first run).
+- `cargo test --test harness` validates the harness under `tests/harness/`. These tests use mock servers and the built CLI to check the suite's own reporting, and need no Sv2 endpoint.
+
+`cargo test` runs both. Set `SV2_TEST_ENDPOINT=host:port` (optionally `SV2_TEST_APP_TYPE`, `SV2_TEST_USER_IDENTITY`) to also run `tests/coverage/remote_endpoint.rs` against a remote endpoint.
 
 ## Adding scenarios
+
+Integration tests follow the same split:
+
+- Put tests that run the scenario suite against an Sv2 endpoint in
+  `tests/coverage/` and register each module in `tests/coverage/main.rs`.
+- Put tests of the harness itself, such as CLI, mock-server, and reporting tests, in
+  `tests/harness/` and register each module in `tests/harness/main.rs`.
 
 One module per Sv2 message family under `src/scenarios/{common,mining,...}/`. Scenario IDs are the stable `Proto-MSG-N` references from `COVERAGE.md` (e.g. `"C-SCS-2 used-version-within-range"`). Each scenario is an async fn returning `ScenarioResult` with a `/// Covers: <ID>` doc comment.
 
