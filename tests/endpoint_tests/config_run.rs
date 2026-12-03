@@ -1,5 +1,3 @@
-mod common;
-
 use integration_tests_sv2::{
     start_pool, start_template_provider, start_tracing, sv2_tp_config,
     template_provider::DifficultyLevel,
@@ -33,7 +31,7 @@ mining_server_address = "localhost:{}"
 
     for target in &targets.resolved {
         let reports = run_suite(&target.endpoint).await;
-        common::assert_suite(&reports);
+        super::common::assert_suite(&reports);
     }
 
     pool.shutdown().await;
