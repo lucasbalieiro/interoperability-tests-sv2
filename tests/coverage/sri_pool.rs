@@ -1,5 +1,3 @@
-mod common;
-
 use integration_tests_sv2::{
     start_pool, start_template_provider, start_tracing, sv2_tp_config,
     template_provider::DifficultyLevel,
@@ -20,5 +18,5 @@ async fn suite_passes_against_sri_pool() {
     let reports = run_suite(&endpoint).await;
     pool.shutdown().await;
 
-    common::assert_suite(&reports);
+    super::common::assert_suite(&reports);
 }
