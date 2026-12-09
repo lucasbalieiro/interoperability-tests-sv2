@@ -11,23 +11,20 @@ use integration_tests_sv2::{
 };
 use interoperability_tests_sv2::{
     app_type::AppType,
-    endpoint::Endpoint,
     scenarios::common::setup_connection::{
         framed_setup_connection_response, unsupported_version_rejected,
     },
 };
 use stratum_apps::stratum_core::common_messages_sv2::Protocol;
 
+use crate::common::{endpoint, mock_mining_server};
+
 #[tokio::test]
 async fn c_sc_8_reads_error_before_close() {
     let address = get_available_address();
-    let _server = MockServer::new(
-        address,
-        Some(ServerSetupConnection::new([(Protocol::MiningProtocol, 0)])),
-    )
-    .await;
+    let _server = mock_mining_server(address).await;
 
-    let result = unsupported_version_rejected(endpoint(address)).await;
+    let result = unsupported_version_rejected(endpoint(address, AppType::MiningServer)).await;
 
     let detail = result
         .expect("an Error response followed by close is a pass")
@@ -44,18 +41,10 @@ async fn c_scs_1_reads_error_before_close() {
     )
     .await;
 
-    let result = framed_setup_connection_response(endpoint(address)).await;
+    let result = framed_setup_connection_response(endpoint(address, AppType::MiningServer)).await;
 
     let detail = result
         .expect("an Error response followed by close is a pass")
         .expect("pass detail");
     assert!(detail.contains("error_code="), "{detail}");
-}
-
-fn endpoint(address: std::net::SocketAddr) -> Endpoint {
-    Endpoint {
-        addr: address,
-        app_type: AppType::MiningServer,
-        user_identity: "interoperability_tests_sv2".to_string(),
-    }
 }

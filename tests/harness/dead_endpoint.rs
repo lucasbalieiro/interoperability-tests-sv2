@@ -3,7 +3,9 @@ use std::{
     time::{Duration, Instant},
 };
 
-use interoperability_tests_sv2::{app_type::AppType, endpoint::Endpoint, runner::run_suite};
+use interoperability_tests_sv2::{app_type::AppType, runner::run_suite};
+
+use crate::common::endpoint;
 
 /// Regression test for https://github.com/stratum-mining/interoperability-tests-sv2/pull/2#issuecomment-5185463970
 /// A dead endpoint must produce fast all-failed reports — no panic, no 60s stall.
@@ -11,11 +13,7 @@ use interoperability_tests_sv2::{app_type::AppType, endpoint::Endpoint, runner::
 async fn dead_endpoint_fails_fast_without_panicking() {
     // a port nothing listens on
     let addr = SocketAddr::from(([127, 0, 0, 1], 9));
-    let endpoint = Endpoint {
-        addr,
-        app_type: AppType::MiningServer,
-        user_identity: "interoperability_tests_sv2".to_string(),
-    };
+    let endpoint = endpoint(addr, AppType::MiningServer);
 
     let start = Instant::now();
     let reports = tokio::time::timeout(Duration::from_secs(15), run_suite(&endpoint))
@@ -48,11 +46,7 @@ async fn handshake_failure_is_reported_by_name() {
             drop(socket);
         }
     });
-    let endpoint = Endpoint {
-        addr,
-        app_type: AppType::MiningServer,
-        user_identity: "interoperability_tests_sv2".to_string(),
-    };
+    let endpoint = endpoint(addr, AppType::MiningServer);
 
     let reports = tokio::time::timeout(Duration::from_secs(15), run_suite(&endpoint))
         .await
@@ -82,11 +76,7 @@ async fn silent_handshake_is_reported_by_name() {
             held.push(socket);
         }
     });
-    let endpoint = Endpoint {
-        addr,
-        app_type: AppType::MiningServer,
-        user_identity: "interoperability_tests_sv2".to_string(),
-    };
+    let endpoint = endpoint(addr, AppType::MiningServer);
 
     let reports = tokio::time::timeout(Duration::from_secs(15), run_suite(&endpoint))
         .await
