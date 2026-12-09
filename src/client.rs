@@ -104,7 +104,7 @@ impl TestClient {
                     return Ok(m)
                 }
                 (_, AnyMessageOwned::Mining(MiningOwned::OpenMiningChannelError(e))) => {
-                    let code = e.error_code.as_utf8_or_hex();
+                    let code = e.error_code.as_str();
                     return Err(ScenarioError::not_exercised(format!(
                         "server refused a standard channel (error_code=\"{code}\")"
                     )));

@@ -33,7 +33,7 @@ pub async fn framed_setup_connection_response(endpoint: Endpoint) -> ScenarioRes
             Ok(Some(format!("used_version={}", m.used_version)))
         }
         AnyMessageOwned::Common(CommonMessagesOwned::SetupConnectionError(m)) => Ok(Some(
-            format!("error_code=\"{}\"", m.error_code.as_utf8_or_hex()),
+            format!("error_code=\"{}\"", m.error_code.as_str()),
         )),
         other => Err(format!(
             "first message must be SetupConnectionSuccess or SetupConnectionError, got type 0x{msg_type:02x}: {other}"
@@ -197,7 +197,7 @@ async fn probe_endpoint(endpoint: &Endpoint, probed: AppType) -> ProbeReport {
         AnyMessageOwned::Common(CommonMessagesOwned::SetupConnectionError(m)) => {
             return ProbeReport::Pass(format!(
                 "{label} rejected (error_code=\"{}\")",
-                m.error_code.as_utf8_or_hex()
+                m.error_code.as_str()
             ))
         }
         AnyMessageOwned::Common(CommonMessagesOwned::SetupConnectionSuccess(m)) => m.used_version,
@@ -256,7 +256,7 @@ async fn probe_endpoint(endpoint: &Endpoint, probed: AppType) -> ProbeReport {
 fn protocol_label(app_type: AppType) -> String {
     format!(
         "protocol={} ({})",
-        app_type.protocol() as u8,
+        u8::from(app_type.protocol()),
         app_type.name()
     )
 }

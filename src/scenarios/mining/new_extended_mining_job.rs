@@ -67,7 +67,7 @@ async fn first_job(endpoint: &Endpoint) -> Result<NewExtendedMiningJobOwned, Sce
     client.open_extended_channel(open).await?.map_err(|e| {
         ScenarioError::not_exercised(format!(
             "server refused an extended channel (error_code=\"{}\")",
-            e.error_code.as_utf8_or_hex()
+            e.error_code.as_str()
         ))
     })?;
 

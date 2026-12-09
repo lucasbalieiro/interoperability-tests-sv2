@@ -35,7 +35,7 @@ pub async fn request_id_echo(endpoint: Endpoint) -> ScenarioResult {
     let m = client.open_extended_channel(open).await?.map_err(|e| {
         ScenarioError::not_exercised(format!(
             "server refused an extended channel (error_code=\"{}\")",
-            e.error_code.as_utf8_or_hex()
+            e.error_code.as_str()
         ))
     })?;
     if m.request_id != REQUEST_ID {
@@ -94,7 +94,7 @@ pub async fn extranonce_size_at_least_min(endpoint: Endpoint) -> ScenarioResult 
             )),
             Err(e) => outcomes.push(format!(
                 "min={min_extranonce_size} -> error_code=\"{}\"",
-                e.error_code.as_utf8_or_hex()
+                e.error_code.as_str()
             )),
         };
     }

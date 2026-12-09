@@ -350,7 +350,7 @@ fn other_app_type(target: AppType, accepted: AppType) -> AppType {
 }
 
 fn protocol_label(app_type: AppType) -> String {
-    format!("protocol={}", app_type.protocol() as u8)
+    format!("protocol={}", u8::from(app_type.protocol()))
 }
 
 async fn run(accepted: Vec<AppType>, reply: Reply) -> ScenarioResult {
