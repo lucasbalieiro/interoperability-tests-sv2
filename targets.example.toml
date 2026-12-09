@@ -5,7 +5,11 @@
 #   job_declaration_server_address -> Job Declarator Server (no scenarios yet, see COVERAGE.md)
 #   template_provider_address      -> Template Provider (no scenarios yet, see COVERAGE.md)
 #
-# `user_identity` (optional) is used when opening mining channels.
+# `user_identity` (optional) is used when opening mining channels. It is either
+# a literal string or a whole-value environment reference written as exactly
+# "${VAR}", for example `user_identity = "${SV2_POOL_USER_IDENTITY}"`.
+# A reference whose variable is unset or not valid UTF-8 fails the run before
+# any endpoint is contacted, and the resolved value is never printed.
 #
 # Addresses are `host:port`; the host may be a hostname or an IP address, e.g.
 # "stratum.ckpool.org:3336" or "51.81.56.15:3336". Hostnames are resolved

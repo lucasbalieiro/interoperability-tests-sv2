@@ -10,7 +10,11 @@ Built on top of [`integration_tests_sv2`](https://crates.io/crates/integration_t
 cargo run --bin sv2-compliance -- --config targets.toml
 ```
 
-`--config` defaults to `targets.toml` in the current directory. Addresses accept either an IP or a hostname followed by a port (e.g. `stratum.ckpool.org:3336`); hostnames are resolved before the run starts, and an unresolvable one is reported as a failed target without stopping the remaining sites. Exits `0` when no scenario fails and every target resolves, `1` otherwise; a scenario the endpoint legitimately did not let the client exercise (e.g. a standard-channel scenario against a server that set `REQUIRES_EXTENDED_CHANNELS`) is reported but does not fail the run. See `targets.example.toml` for the config format and `--help` for all options.
+`--config` defaults to `targets.toml` in the current directory. Addresses accept either an IP or a hostname followed by a port (e.g. `stratum.ckpool.org:3336`); hostnames are resolved before the run starts, and an unresolvable one is reported as a failed target without stopping the remaining sites.
+
+`user_identity` accepts either a literal string or a whole-value ${VAR} environment reference, so credentials can come from CI without being added to the file; a reference whose variable is unset or not UTF-8 fails the run before any endpoint is contacted.
+
+Exits `0` when no scenario fails and every target resolves, `1` otherwise; a scenario the endpoint legitimately did not let the client exercise (e.g. a standard-channel scenario against a server that set `REQUIRES_EXTENDED_CHANNELS`) is reported but does not fail the run. See `targets.example.toml` for the config format and `--help` for all options.
 
 Use `--verbose` to also print the underlying resolver message when a hostname fails to resolve.
 
