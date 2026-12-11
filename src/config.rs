@@ -1,7 +1,7 @@
 //! TOML batch configuration for the `sv2-compliance` CLI.
 
 use futures::future::join_all;
-use serde::Deserialize;
+use serde::{de, Deserialize, Deserializer};
 use std::{fmt, fs, net::SocketAddr, path::Path, str::FromStr, time::Duration};
 
 use crate::{app_type::AppType, endpoint::Endpoint};
@@ -136,6 +136,7 @@ pub struct Site {
     pub mining_server_address: Option<TargetAddress>,
     pub job_declaration_server_address: Option<TargetAddress>,
     pub template_provider_address: Option<TargetAddress>,
+    #[serde(default, deserialize_with = "user_identity_from_toml")]
     pub user_identity: Option<String>,
 }
 
@@ -187,6 +188,35 @@ impl Site {
         )
         .await
     }
+}
+
+/// Deserializes a literal `user_identity` or a whole-value `${VAR}` reference.
+///
+/// Anything that is not exactly `${VAR}` is kept literally, so no prefix or
+/// suffix expansion is performed.
+fn user_identity_from_toml<'de, D>(deserializer: D) -> Result<Option<String>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    Option::<String>::deserialize(deserializer)?
+        .map(|raw| {
+            let Some(name) = raw
+                .strip_prefix("${")
+                .and_then(|rest| rest.strip_suffix('}'))
+            else {
+                return Ok(raw);
+            };
+
+            std::env::var(name).map_err(|error| match error {
+                std::env::VarError::NotPresent => {
+                    de::Error::custom(format!("environment variable {name} is not set"))
+                }
+                std::env::VarError::NotUnicode(_) => {
+                    de::Error::custom(format!("environment variable {name} is not valid UTF-8"))
+                }
+            })
+        })
+        .transpose()
 }
 
 #[derive(Debug, PartialEq, Deserialize, Clone)]
@@ -514,5 +544,38 @@ mining_server_adress = "51.161.49.55:34255"
             pick_address(&addrs),
             Some("127.0.0.1:3333".parse().unwrap())
         );
+    }
+
+    #[test]
+    fn keeps_a_literal_identity() {
+        let raw = r#"
+[[site]]
+name = "Literal"
+mining_server_address = "127.0.0.1:3333"
+user_identity = "my-miner"
+"#;
+
+        let config: Config = toml::from_str(raw).expect("a literal identity must parse");
+
+        assert_eq!(config.site[0].user_identity.as_deref(), Some("my-miner"));
+    }
+
+    #[test]
+    fn keeps_a_non_whole_reference_literal() {
+        for raw in ["prefix-${SV2_TEST_IDENTITY}", "${SV2_TEST_IDENTITY}-suffix"] {
+            let config = format!(
+                r#"
+[[site]]
+name = "Non-whole"
+mining_server_address = "127.0.0.1:3333"
+user_identity = "{raw}"
+"#
+            );
+
+            let config: Config =
+                toml::from_str(&config).expect("only a whole-value reference is expanded");
+
+            assert_eq!(config.site[0].user_identity.as_deref(), Some(raw));
+        }
     }
 }
