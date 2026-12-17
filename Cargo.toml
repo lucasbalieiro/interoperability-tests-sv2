@@ -20,3 +20,10 @@ serde = { version = "1", features = ["derive"] }
 toml = "0.8"
 futures = "0.3"
 tokio-util = "0.7"
+
+# Temporary: build against https://github.com/stratum-mining/sv2-apps/pull/1080,
+# which reports why a mock connection closed. Remove once that PR is merged
+# and drop this branch's lockfile to main.
+[patch."https://github.com/stratum-mining/sv2-apps"]
+integration_tests_sv2 = { git = "https://github.com/plebhash/sv2-apps", rev = "2298c6b102d2ebf4160750c1f7c7ca4bcde59c07" }
+stratum-apps = { git = "https://github.com/plebhash/sv2-apps", rev = "2298c6b102d2ebf4160750c1f7c7ca4bcde59c07" }

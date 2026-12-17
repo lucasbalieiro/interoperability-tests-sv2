@@ -1075,7 +1075,7 @@ dependencies = [
 [[package]]
 name = "bitcoin_core_sv2"
 version = "0.8.0"
-source = "git+https://github.com/stratum-mining/sv2-apps?branch=main#499b92f4b06e2c1f243f9a44dbe4a76a56ac9f45"
+source = "git+https://github.com/plebhash/sv2-apps?rev=2298c6b102d2ebf4160750c1f7c7ca4bcde59c07#2298c6b102d2ebf4160750c1f7c7ca4bcde59c07"
 dependencies = [
  "async-channel",
  "bitcoin-capnp-types 0.1.2",
@@ -2329,7 +2329,7 @@ dependencies = [
 [[package]]
 name = "integration_tests_sv2"
 version = "0.8.0"
-source = "git+https://github.com/stratum-mining/sv2-apps?branch=main#499b92f4b06e2c1f243f9a44dbe4a76a56ac9f45"
+source = "git+https://github.com/plebhash/sv2-apps?rev=2298c6b102d2ebf4160750c1f7c7ca4bcde59c07#2298c6b102d2ebf4160750c1f7c7ca4bcde59c07"
 dependencies = [
  "async-channel",
  "clap",
@@ -2390,7 +2390,7 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 [[package]]
 name = "jd_client_sv2"
 version = "0.8.0"
-source = "git+https://github.com/stratum-mining/sv2-apps?branch=main#499b92f4b06e2c1f243f9a44dbe4a76a56ac9f45"
+source = "git+https://github.com/plebhash/sv2-apps?rev=2298c6b102d2ebf4160750c1f7c7ca4bcde59c07#2298c6b102d2ebf4160750c1f7c7ca4bcde59c07"
 dependencies = [
  "async-channel",
  "clap",
@@ -2406,7 +2406,7 @@ dependencies = [
 [[package]]
 name = "jd_server_sv2"
 version = "0.8.0"
-source = "git+https://github.com/stratum-mining/sv2-apps?branch=main#499b92f4b06e2c1f243f9a44dbe4a76a56ac9f45"
+source = "git+https://github.com/plebhash/sv2-apps?rev=2298c6b102d2ebf4160750c1f7c7ca4bcde59c07#2298c6b102d2ebf4160750c1f7c7ca4bcde59c07"
 dependencies = [
  "async-channel",
  "async-trait",
@@ -3012,7 +3012,7 @@ dependencies = [
 [[package]]
 name = "pool_sv2"
 version = "0.9.0"
-source = "git+https://github.com/stratum-mining/sv2-apps?branch=main#499b92f4b06e2c1f243f9a44dbe4a76a56ac9f45"
+source = "git+https://github.com/plebhash/sv2-apps?rev=2298c6b102d2ebf4160750c1f7c7ca4bcde59c07#2298c6b102d2ebf4160750c1f7c7ca4bcde59c07"
 dependencies = [
  "async-channel",
  "clap",
@@ -3835,7 +3835,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 [[package]]
 name = "stratum-apps"
 version = "0.10.0"
-source = "git+https://github.com/stratum-mining/sv2-apps?branch=main#499b92f4b06e2c1f243f9a44dbe4a76a56ac9f45"
+source = "git+https://github.com/plebhash/sv2-apps?rev=2298c6b102d2ebf4160750c1f7c7ca4bcde59c07#2298c6b102d2ebf4160750c1f7c7ca4bcde59c07"
 dependencies = [
  "asic-rs",
  "async-channel",
@@ -4369,7 +4369,7 @@ dependencies = [
 [[package]]
 name = "translator_sv2"
 version = "0.8.0"
-source = "git+https://github.com/stratum-mining/sv2-apps?branch=main#499b92f4b06e2c1f243f9a44dbe4a76a56ac9f45"
+source = "git+https://github.com/plebhash/sv2-apps?rev=2298c6b102d2ebf4160750c1f7c7ca4bcde59c07#2298c6b102d2ebf4160750c1f7c7ca4bcde59c07"
 dependencies = [
  "async-channel",
  "clap",
